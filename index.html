@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8f6">
+<title>Santhusha Notes — Your workspace</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles-extra.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a class="brand" href="#home" id="brand-home"><span class="brand-mark">✦</span><span>Santhusha Notes</span></a>
+      <button class="icon-btn mobile-close" id="close-sidebar" aria-label="Close sidebar">×</button>
+    </div>
+    <button class="workspace-switch" id="workspace-switch"><span class="workspace-symbol">S</span><span><b id="workspace-name">Personal workspace</b><small>Free workspace</small></span><span class="chevron">⌄</span></button>
+    <div class="sidebar-tools">
+      <button id="sidebar-search" class="side-tool"><span>⌕</span> Search <kbd>Ctrl K</kbd></button>
+      <button id="new-page-top" class="side-tool"><span>＋</span> New page</button>
+    </div>
+    <div class="side-section">
+      <div class="side-heading">WORKSPACE <button id="add-page" title="Create page">＋</button></div>
+      <nav id="page-tree" class="page-tree" aria-label="Workspace pages"></nav>
+      <button class="side-tool subtle" id="add-subpage"><span>↳</span> Add a subpage</button>
+    </div>
+    <div class="side-section">
+      <div class="side-heading">SANHUSHA NOTES <span class="section-caption">YOUR FLOW</span></div>
+      <button class="side-nav active" data-view="today"><span>☼</span> Today</button>
+      <button class="side-nav" data-view="planner"><span>▦</span> Planner</button>
+      <button class="side-nav" data-view="all-pages"><span>▤</span> All pages</button>
+      <button class="side-nav" data-view="favorites"><span>☆</span> Favorites</button>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sync-state"><span class="sync-dot" id="sync-dot"></span><span id="sync-label">Local changes saved</span></div>
+      <button class="side-nav" id="settings-button"><span>⚙</span> Settings</button>
+      <div class="account-row"><span class="avatar" id="avatar">S</span><span class="account-copy"><b id="account-label">Personal account</b><small id="account-subtitle">On this device</small></span><button id="auth-button" class="account-action">Sign in</button></div>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="open-sidebar" aria-label="Open sidebar">☰</button>
+      <div class="breadcrumbs"><span id="crumb-workspace">Personal workspace</span><span>/</span><b id="crumb-page">Today</b></div>
+      <div class="top-actions">
+        <button class="top-action" id="global-search">⌕ <span>Search</span><kbd>Ctrl K</kbd></button>
+        <button class="top-action" id="quick-create">＋ <span>New</span></button><button class="top-action theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch theme">☾ <span>Theme</span></button>
+        <button class="icon-btn" id="top-auth" aria-label="Account">◉</button>
+      </div>
+    </header>
+
+    <section class="view today-view" id="today-view">
+      <div class="welcome-row"><div><p class="eyebrow">YOUR DAY · <span id="today-date"></span></p><h1>Make space for<br><em>what matters.</em></h1><p class="intro">Dream big. Start small. Stay consistent. Your progress matters.</p></div><div class="intention-card"><span class="eyebrow">TODAY'S INTENTION</span><h2>Dream big.<br>Start small.</h2><p>✓ Your progress matters.</p></div></div>
+      <div class="capture-row"><span>✦</span><input id="quick-capture" placeholder="Capture a thought, task or plan…" aria-label="Quick capture"><select id="capture-space"><option>Personal</option><option>Office</option></select><button id="capture-add">↗</button></div>
+      <div class="today-grid">
+        <section class="home-panel task-panel"><div class="panel-heading"><div><span class="eyebrow">FOCUS FOR TODAY</span><h2>Today's plan</h2></div><button id="add-task">＋ Add task</button></div><div id="today-tasks" class="today-tasks"></div></section>
+        <section class="home-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Pick up where you left off</h2></div><button id="home-new-page">＋ Page</button></div><div id="recent-pages" class="recent-pages"></div></section>
+      </div>
+      <section class="home-panel quick-links"><div class="panel-heading"><div><span class="eyebrow">SANTHUSHA NOTES</span><h2>Your spaces</h2></div></div><div class="space-cards"><button data-space="Personal"><span class="space-icon mint">✦</span><b>Personal</b><small>Ideas, routines and life</small></button><button data-space="Office"><span class="space-icon lilac">▣</span><b>Office</b><small>Projects, meetings and work</small></button></div></section>
+    </section>
+
+    <section class="view editor-view" id="editor-view" hidden>
+      <div class="editor-toolbar"><div class="page-location"><span id="editor-space-label">PERSONAL</span><span>/</span><span id="editor-updated">New page</span></div><div class="editor-actions"><span id="save-indicator">Saved locally</span><button id="favorite-page" class="icon-btn" title="Add to favorites">☆</button><button id="delete-page" class="icon-btn danger-icon" title="Delete this page">⌫</button></div></div>
+      <div class="document-wrap">
+        <div class="page-emoji" id="page-emoji" title="Page icon">✦</div>
+        <input id="page-title" class="page-title" placeholder="Untitled" maxlength="160">
+        <input id="page-subtitle" class="page-subtitle" placeholder="Add a short description…" maxlength="240"><input id="page-tags" class="page-tags" placeholder="Add tags separated by commas…" aria-label="Page tags">
+        <div class="editor-formatbar" role="toolbar" aria-label="Text formatting">
+          <button data-command="bold" title="Bold"><b>B</b></button><button data-command="italic" title="Italic"><i>I</i></button><button data-command="underline" title="Underline"><u>U</u></button><span></span>
+          <button data-block="h1">H1</button><button data-block="h2">H2</button><button data-block="p">Text</button><span></span>
+          <button data-block="ul">• List</button><button data-block="ol">1. List</button><button data-block="blockquote">❝ Quote</button>
+        </div>
+        <div id="page-content" class="page-content" contenteditable="true" spellcheck="true" data-placeholder="Start writing… type '/' for ideas"></div>
+        <section class="attachments-area">
+          <div class="attachment-heading"><b>Files & attachments</b><small>Drop any file type here or browse</small></div>
+          <div id="file-dropzone" class="file-dropzone" tabindex="0"><span class="drop-icon">↥</span><b>Drop files to attach</b><small>Documents, images, audio, video, archives and more</small><button type="button" id="browse-files" class="secondary-button">Browse files</button><input id="file-input" type="file" multiple hidden></div>
+          <div id="attachment-list" class="attachment-list"></div>
+        </section>
+        <div class="editor-foot"><span>Tip: use the toolbar to format your page.</span><button id="add-subpage-editor">＋ Add subpage</button></div>
+      </div>
+    </section>
+
+    <section class="view list-view" id="list-view" hidden>
+      <div class="list-header"><p class="eyebrow" id="list-eyebrow">YOUR WORKSPACE</p><h1 id="list-title">All pages</h1><p id="list-description">Every thought has a place.</p><button class="primary-button" id="list-new-page">＋ New page</button></div>
+      <div id="all-pages-list" class="all-pages-list"></div>
+    </section>
+
+    <section class="view planner-view" id="planner-view" hidden>
+      <div class="list-header"><p class="eyebrow">SANTHUSHA NOTES · PLAN WITH INTENTION</p><h1>Planner</h1><p>Turn your ideas into manageable next steps.</p><button class="primary-button" id="planner-add-task">＋ Add task</button></div>
+      <div class="planner-board"><div class="planner-column"><h2>To do</h2><div id="planner-todo"></div></div><div class="planner-column"><h2>Completed</h2><div id="planner-done"></div></div></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="search-modal" hidden><section class="search-box"><div class="search-input-row"><span>⌕</span><input id="search-input" placeholder="Search pages and notes…" autocomplete="off"><kbd>ESC</kbd></div><div id="search-results" class="search-results"><p>Search your workspace</p></div></section></div>
+<div class="modal-backdrop" id="task-modal" hidden><form class="dialog-card" id="task-form"><button type="button" class="dialog-x" data-close="task-modal">×</button><p class="eyebrow">DAYMARK PLANNER</p><h2>Add a task</h2><label>Task name<input id="task-title" required maxlength="140" placeholder="What needs your attention?"></label><label>Space<select id="task-space"><option>Personal</option><option>Office</option></select></label><label>Due date<input id="task-date" type="date"></label><div class="dialog-buttons"><button type="button" class="secondary-button" data-close="task-modal">Cancel</button><button class="primary-button">Save task</button></div></form></div>
+<div class="modal-backdrop" id="auth-modal" hidden><form class="dialog-card" id="auth-form"><button type="button" class="dialog-x" data-close="auth-modal">×</button><p class="eyebrow">YOUR SANHUSHA NOTES</p><h2 id="auth-title">Sign in to sync</h2><p class="muted">Use the same account on each device to keep your workspace in sync.</p><label>Email<input id="auth-email" type="email" required autocomplete="email"></label><label>Password<input id="auth-password" type="password" required minlength="6"></label><button class="primary-button full-width" id="auth-submit">Sign in</button><button type="button" id="auth-switch" class="text-link">Create an account</button></form></div>
+<div class="modal-backdrop" id="settings-modal" hidden><section class="dialog-card"><button type="button" class="dialog-x" data-close="settings-modal">×</button><p class="eyebrow">PREFERENCES</p><h2>Settings</h2><p class="muted">Santhusha Notes keeps local changes on this device and syncs your pages and tasks when you sign in.</p><button class="secondary-button" id="export-data">Export workspace backup</button>
+<button class="secondary-button danger-button" id="delete-workspace">Delete current workspace…</button>
+<p class="tiny-note">Deleting a workspace permanently removes its pages, tasks and uploaded attachments from this account.</p></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="./app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Offline install unavailable:', err));
+  });
+}
+</script>
+</body></html>

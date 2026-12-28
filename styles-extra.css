@@ -1,0 +1,122 @@
+
+/* Santhusha Notes — liquid glass design system */
+:root{
+ --glass-bg:rgba(255,255,255,.70);--glass-strong:rgba(255,255,255,.84);
+ --glass-border:rgba(255,255,255,.78);--glass-shadow:0 18px 55px rgba(44,66,73,.10);
+ --canvas:#edf3f0;--ink:#243247;--muted:#84928c;--line:rgba(135,158,148,.20);
+ --accent:#4d806c;--accent-soft:rgba(119,174,145,.15);--sidebar-glass:rgba(247,250,248,.70);
+}
+html[data-theme="dark"]{
+ color-scheme:dark;--canvas:#111923;--ink:#e9f0ed;--muted:#a0b0a9;
+ --line:rgba(206,226,216,.12);--glass-bg:rgba(32,45,55,.70);--glass-strong:rgba(36,52,63,.88);
+ --glass-border:rgba(220,239,229,.13);--glass-shadow:0 18px 55px rgba(0,0,0,.28);
+ --accent:#9bcab0;--accent-soft:rgba(117,181,145,.16);--sidebar-glass:rgba(20,31,41,.82);
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 5%,rgba(176,220,204,.38),transparent 32%),
+  radial-gradient(ellipse at 92% 12%,rgba(211,202,239,.32),transparent 30%),
+  radial-gradient(ellipse at 78% 92%,rgba(255,221,177,.20),transparent 30%),
+  var(--canvas);color:var(--ink);transition:background .25s,color .25s;
+}
+html[data-theme="dark"] body{
+ background:radial-gradient(ellipse at 12% 5%,rgba(53,106,91,.25),transparent 34%),
+ radial-gradient(ellipse at 92% 12%,rgba(87,76,125,.22),transparent 30%),var(--canvas);
+}
+.sidebar{
+ background:var(--sidebar-glass);backdrop-filter:blur(28px) saturate(155%);
+ -webkit-backdrop-filter:blur(28px) saturate(155%);border-right:1px solid var(--glass-border);
+ box-shadow:12px 0 45px rgba(52,76,68,.035);
+}
+.main-area{background:transparent}
+.topbar{
+ background:var(--glass-bg);backdrop-filter:blur(26px) saturate(160%);
+ -webkit-backdrop-filter:blur(26px) saturate(160%);
+ border-bottom:1px solid var(--glass-border);box-shadow:0 5px 24px rgba(42,66,57,.035)
+}
+.workspace-switch,.home-panel,.intention-card,.capture-row,.space-cards button,
+.planner-column,.dialog-card,.search-box{
+ background:var(--glass-strong);backdrop-filter:blur(24px) saturate(160%);
+ -webkit-backdrop-filter:blur(24px) saturate(160%);
+ border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);
+}
+.workspace-switch,.home-panel,.intention-card,.capture-row,.space-cards button,.planner-column{border-radius:18px}
+.brand-mark{box-shadow:0 6px 18px rgba(39,62,87,.22)}
+.tree-page,.side-tool,.side-nav,.top-action,.icon-btn{transition:background .18s,color .18s,transform .18s}
+.tree-page:hover,.side-tool:hover,.side-nav:hover,.side-nav.active{background:var(--accent-soft);color:var(--ink)}
+.welcome-row h1,.list-header h1,.page-title,.panel-heading h2,.intention-card h2,.dialog-card h2{color:var(--ink)}
+.intro,.list-header>p:not(.eyebrow),.muted,.empty-copy{color:var(--muted)}
+.capture-row input,.page-title,.page-subtitle,.page-tags,.page-content,.dialog-card input,.dialog-card select,.search-input-row input{
+ color:var(--ink);background:transparent;
+}
+.capture-row select{background:transparent;color:var(--muted)}
+.home-panel{box-shadow:var(--glass-shadow)}
+.task-line,.recent-page,.all-page-row,.search-results button{background:transparent;color:var(--ink);border-color:var(--line)}
+.recent-page:hover,.all-page-row:hover,.search-results button:hover{background:var(--accent-soft)}
+.editor-formatbar{background:var(--glass-bg);backdrop-filter:blur(20px);border-color:var(--line)}
+.editor-formatbar button,.editor-foot button,.panel-heading button{color:var(--accent)}
+.page-content{color:var(--ink)}
+.page-content blockquote{background:var(--accent-soft);color:var(--muted)}
+.dialog-card,.search-box{color:var(--ink)}
+.dialog-card input,.dialog-card select,.search-input-row{border-color:var(--line)}
+.modal-backdrop{background:rgba(14,24,31,.42);backdrop-filter:blur(10px)}
+.toast{box-shadow:0 12px 40px rgba(0,0,0,.20)}
+.theme-toggle{border:1px solid var(--glass-border);border-radius:999px;padding:7px 12px}
+.page-tags{display:block;width:100%;border:0;border-bottom:1px solid var(--line);padding:9px 0 16px;margin:0 0 12px;outline:0;font-size:11px}
+.page-tags::placeholder{color:var(--muted)}
+.danger-icon,.danger-button{color:#bd665d!important}
+.tiny-note{font-size:10px;line-height:1.5;color:var(--muted);margin-top:12px}
+.attachments-area{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.attachment-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.attachment-heading b{font-size:12px}.attachment-heading small{font-size:10px;color:var(--muted)}
+.file-dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:25px 15px;border:1.5px dashed rgba(105,151,126,.42);border-radius:16px;background:var(--accent-soft);text-align:center;transition:.2s}
+.file-dropzone.drag-over{background:rgba(104,174,136,.24);border-color:var(--accent);transform:scale(1.01)}
+.drop-icon{font-size:24px;color:var(--accent)}.file-dropzone b{font-size:12px}.file-dropzone small{font-size:10px;color:var(--muted)}
+.file-dropzone .secondary-button{margin-top:5px}
+.attachment-list{display:grid;gap:7px;margin-top:12px}
+.attachment-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--glass-bg)}
+.attachment-file-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:9px;font-weight:700}
+.attachment-copy{flex:1;min-width:0}.attachment-copy b,.attachment-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attachment-copy b{font-size:11px}.attachment-copy small{font-size:9px;color:var(--muted);margin-top:4px}
+.attachment-open{font-size:10px;color:var(--accent);text-decoration:none}.attachment-remove{border:0;background:transparent;color:#bd665d;font-size:18px}
+html[data-theme="dark"] .workspace-switch,html[data-theme="dark"] .home-panel,html[data-theme="dark"] .intention-card,
+html[data-theme="dark"] .capture-row,html[data-theme="dark"] .space-cards button,html[data-theme="dark"] .planner-column,
+html[data-theme="dark"] .dialog-card,html[data-theme="dark"] .search-box{background:var(--glass-strong)}
+html[data-theme="dark"] .recent-page,html[data-theme="dark"] .all-page-row,html[data-theme="dark"] .task-line{color:var(--ink)}
+html[data-theme="dark"] .page-content blockquote{background:rgba(130,183,151,.12)}
+html[data-theme="dark"] .brand{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.home-panel,.intention-card{animation:glass-arrive .45s ease both}@keyframes glass-arrive{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Motivational sunrise wallpaper on the Today landing page */
+.today-view .welcome-row{
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:300px;padding:36px clamp(22px,4vw,48px);
+ margin:4px 0 22px;border-radius:26px;
+ background-image:linear-gradient(90deg,rgba(248,251,248,.94) 0%,rgba(248,251,248,.82) 42%,rgba(248,251,248,.24) 100%),url('./assets/motivational-sunrise.webp');
+ background-size:cover;background-position:center 54%;
+ border:1px solid rgba(255,255,255,.72);
+ box-shadow:0 22px 65px rgba(36,65,57,.13);
+}
+.today-view .welcome-row>div:first-child{max-width:610px;position:relative;z-index:1}
+.today-view .welcome-row .intro{max-width:440px;color:#526c64;font-weight:500}
+.today-view .intention-card{
+ position:relative;z-index:1;flex-shrink:0;
+ background:rgba(255,255,255,.68)!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ backdrop-filter:blur(22px) saturate(155%);
+ -webkit-backdrop-filter:blur(22px) saturate(155%);
+ box-shadow:0 18px 45px rgba(30,55,47,.14)!important;
+}
+html[data-theme="dark"] .today-view .welcome-row{
+ background-image:linear-gradient(90deg,rgba(14,25,31,.88) 0%,rgba(14,25,31,.70) 48%,rgba(14,25,31,.24) 100%),url('./assets/motivational-sunrise.webp');
+ border-color:rgba(255,255,255,.15);
+}
+html[data-theme="dark"] .today-view .welcome-row .intro{color:#e1eee7}
+html[data-theme="dark"] .today-view .intention-card{background:rgba(23,39,46,.72)!important}
+@media(max-width:760px){
+ .today-view .welcome-row{min-height:330px;align-items:flex-start;flex-direction:column;gap:14px;background-position:61% center;padding:24px 20px}
+ .today-view .welcome-row h1{font-size:clamp(37px,11vw,52px)}
+ .today-view .intention-card{width:min(100%,260px);padding:15px 18px}
+ .today-view .intention-card h2{font-size:21px;margin:8px 0}
+ .today-view .welcome-row .intro{max-width:300px}
+}
